@@ -7,19 +7,19 @@
 <meta name="description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. لبس تخرج بتفاصيل منكم وشبهكم.">
 <meta name="theme-color" content="#191919">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="canonical" href="https://leithaus-instinct45.github.io/tafsela/">
+<link rel="canonical" href="https://tafselagraduation.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="تفصيلة جراديويشن">
 <meta property="og:description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. لبس تخرج بتفاصيل منكم وشبهكم.">
-<meta property="og:url" content="https://leithaus-instinct45.github.io/tafsela/">
-<meta property="og:image" content="https://leithaus-instinct45.github.io/tafsela/og.jpg">
+<meta property="og:url" content="https://tafselagraduation.github.io/">
+<meta property="og:image" content="https://tafselagraduation.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="تفصيلة جراديويشن">
 <meta name="twitter:description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. لبس تخرج بتفاصيل منكم وشبهكم.">
-<meta name="twitter:image" content="https://leithaus-instinct45.github.io/tafsela/og.jpg">
+<meta name="twitter:image" content="https://tafselagraduation.github.io/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
   .logo{width:132px;height:132px;border-radius:30px;box-shadow:0 10px 34px rgba(255,131,125,.28);display:block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
   .bio{margin-top:22px;text-align:center;animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both;}
   .bio .line1{text-wrap:balance;font-size:21px;font-weight:700;line-height:1.7;color:var(--cream);}
-  .bio .line2{margin-top:6px;font-size:16px;font-weight:500;line-height:1.8;color:rgba(255,250,227,.74);}
+  .bio .line2{margin-top:6px;font-size:17px;font-weight:700;line-height:1.8;color:rgba(255,250,227,.74);}
   .links{margin-top:30px;width:100%;display:flex;flex-direction:column;gap:14px;}
   .links>.btn{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;}
   .links>.btn:nth-child(1){animation-delay:.25s}.links>.btn:nth-child(2){animation-delay:.33s}.links>.btn:nth-child(3){animation-delay:.41s}.links>.btn:nth-child(4){animation-delay:.49s}.links>.btn:nth-child(5){animation-delay:.57s}
@@ -50,7 +50,7 @@
   .btn.ghost{background:transparent;color:var(--cream);border:2px solid rgba(255,131,125,.85);}
   .btn.ghost:hover{background:rgba(255,131,125,.1);}
   .btn .col{display:flex;flex-direction:column;align-items:center;}
-  .btn .sub{display:block;font-size:14.5px;font-weight:600;color:rgba(25,25,25,.78);margin-top:1px;}
+  .btn .sub{display:block;font-size:15px;font-weight:700;color:rgba(25,25,25,.78);margin-top:1px;}
   .form-wrap{width:100%;display:none;}
   .form-wrap.open{display:block;animation:rise .45s ease both;}
   .form-card{display:flex;flex-direction:column;gap:12px;background:rgba(255,250,227,.05);border:1.5px solid rgba(255,131,125,.45);border-radius:28px;padding:20px;}
@@ -123,7 +123,7 @@
 </main>
 <script>
   // Settings: FORM_ENDPOINT is empty until the founder picks where entries land.
-  var FORM_ENDPOINT='';
+  var FORM_ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSfaGeFuIlSGPDr8kxyttO2hCOANavUL0iD8UzBPaeIYxjYE1Q/formResponse';
   var NS='tafsela-graduation-x7q2';
   function hit(k){try{fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+k,{keepalive:true,mode:'cors'}).catch(function(){});}catch(e){}}
   var q=new URLSearchParams(location.search);
@@ -143,6 +143,15 @@
     if(!f.name.value.trim()||!f.email.validity.valid||!f.email.value||f.phone.value.replace(/\D/g,'').length<7){m.className='form-msg err';m.textContent='ياريت تكتب الاسم والإيميل والتليفون صح.';return;}
     if(!FORM_ENDPOINT){m.className='form-msg err';m.textContent='النموذج لسه بيتجهز. كلمنا على واتساب لحد ما يشتغل.';return;}
     m.textContent='لحظة…';
+    var b=f.querySelector('.send');b.disabled=true;
+    var p=new URLSearchParams();
+    p.append('entry.277804983',f.name.value.trim());
+    p.append('entry.1429447362',f.email.value.trim());
+    p.append('entry.1127902748',f.phone.value.trim());
+    p.append('entry.60087378',f.message.value.trim());
+    fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).then(function(){
+      f.reset();b.disabled=false;m.className='form-msg';m.textContent='وصلتنا بياناتك. هنتواصل معاك قريب.';hit('form_sent');
+    }).catch(function(){b.disabled=false;m.className='form-msg err';m.textContent='حصلت مشكلة. جرّب تاني أو كلمنا على واتساب.';});
   });
 </script>
 </body>
